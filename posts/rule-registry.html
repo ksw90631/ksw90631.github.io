@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't trust the agent's memory. Give it a crontab. — ksw90631</title>
+<meta name="description" content="How we stopped my Muse from drifting on its own rules: a rule registry, schedules and scripts, a weekly auditor, and a drift log.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="../projects.html">Technical Projects</a>
+  <a href="../ai.html">AI Projects</a>
+</nav>
+<p class="meta">December 23, 2026 · Originally posted on Facebook and to the Muse groups · Copied wholesale</p>
+<h1>Don't trust the agent's memory. Give it a crontab.</h1>
+<img class="post" src="../assets/rule-registry.jpg" alt="Rule registry graphic: Don't trust the agent's memory. Give it a crontab.">
+<p>I got the idea for this from these Muse groups right here — two posts in the last few weeks, one about why an agent drifts on rules it agreed to, and one about auditing the rulebook itself. I stole both ideas. Here's what my Muse and I built out of them.</p>
+<p>Don't trust the agent's memory. Give it a crontab.</p>
+<p>Cron never drifts. The daemon doesn't remember the crontab — it re-reads it every minute and does what the file says today. An AI agent carrying its rules as prose in a long memory file is the opposite of that: the remembered version quietly becomes the operating version, and it drifts.</p>
+<p>So we moved the rules out of prose and into files that work like a crontab:</p>
+<p>1. A rule registry — capped at 12 rules, every rule written as a trigger and a check. No trigger, no rule.</p>
+<p>2. Schedules and scripts instead of flat wording. Real example: my rule was "check all five of my email accounts every time." Except one account — my late mom's — I only want checked on Mondays, to save tokens. Flat rule plus a floating exception = two copies of the rule that disagreed with each other. Now it's one rule with a schedule list: a check I ask for covers all five; the automated scan covers four; Mom's is a Monday row. The script runs down the list, checks the day, and does what's due. The exception became a row in the table.</p>
+<p>3. A weekly auditor — a separate agent that checks the week's work against the rules, and (this came from the second post) checks the rules against each other. It found 20 problems in our rulebook: duplicates that had drifted apart, contradictions, rulings I'd made that never got written down.</p>
+<p>4. A drift log, and a hardening rule: a rule that drifts twice doesn't get reworded — it gets turned into a script or a gate the agent can't walk past.</p>
+<p>The part that surprised me: every contradiction dissolved the same way. Widen the frame until both pieces are true in their place, and write it as a list or a procedure. Memory drifts. Files don't.</p>
+<p>Steal it — here's the prompt we used, word for word:</p>
+<blockquote>
+<p>"Build me a rule registry from my standing instructions. Pick the 12 riskiest rules and rewrite each one as a trigger and an exact check. Then audit the rules against each other, not my work against the rules: find every rule stated twice with copies that disagree, every pair of instructions that contradict, every ruling in my files that never made it into the registry, and every instruction that's a vague word with no trigger and no check. Report only, with file citations — change nothing until I rule on each finding."</p>
+</blockquote>
+<footer>
+Original: <a href="https://facebook.com/100000546254058/posts/pfbid04m7eFWhuQ7wS8b9FQxKuGKBUN6m4pfKYcetUNTqmTKr8NBELcwDJH4hdRrF3UQo7l/">Facebook post, December 23, 2026</a> · <a href="../ai.html">← AI Projects</a>
+</footer>
+</body>
+</html>
